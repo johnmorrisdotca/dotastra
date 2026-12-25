@@ -1,0 +1,212 @@
+{
+  "families": [
+    "Dotastra Nova",
+    "Dotastra Roma"
+  ],
+  "version": "0.2.0",
+  "category": "display",
+  "license": "OFL-1.1",
+  "weights": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+  ],
+  "styles": [
+    "normal"
+  ],
+  "variable": false,
+  "characters": 64,
+  "glyphs": 41,
+  "files": {
+    "Dotastra Nova": {
+      "100": {
+        "woff2": {
+          "path": "fonts/DotastraNova-Thin.woff2",
+          "bytes": 1752
+        },
+        "ttf": {
+          "path": "fonts/DotastraNova-Thin.ttf",
+          "bytes": 5700
+        }
+      },
+      "200": {
+        "woff2": {
+          "path": "fonts/DotastraNova-ExtraLight.woff2",
+          "bytes": 1752
+        },
+        "ttf": {
+          "path": "fonts/DotastraNova-ExtraLight.ttf",
+          "bytes": 5772
+        }
+      },
+      "300": {
+        "woff2": {
+          "path": "fonts/DotastraNova-Light.woff2",
+          "bytes": 1792
+        },
+        "ttf": {
+          "path": "fonts/DotastraNova-Light.ttf",
+          "bytes": 6236
+        }
+      },
+      "400": {
+        "woff2": {
+          "path": "fonts/DotastraNova-Regular.woff2",
+          "bytes": 1700
+        },
+        "ttf": {
+          "path": "fonts/DotastraNova-Regular.ttf",
+          "bytes": 6148
+        }
+      },
+      "500": {
+        "woff2": {
+          "path": "fonts/DotastraNova-Medium.woff2",
+          "bytes": 1836
+        },
+        "ttf": {
+          "path": "fonts/DotastraNova-Medium.ttf",
+          "bytes": 6272
+        }
+      },
+      "600": {
+        "woff2": {
+          "path": "fonts/DotastraNova-SemiBold.woff2",
+          "bytes": 1808
+        },
+        "ttf": {
+          "path": "fonts/DotastraNova-SemiBold.ttf",
+          "bytes": 6304
+        }
+      },
+      "700": {
+        "woff2": {
+          "path": "fonts/DotastraNova-Bold.woff2",
+          "bytes": 1772
+        },
+        "ttf": {
+          "path": "fonts/DotastraNova-Bold.ttf",
+          "bytes": 6168
+        }
+      },
+      "800": {
+        "woff2": {
+          "path": "fonts/DotastraNova-ExtraBold.woff2",
+          "bytes": 1872
+        },
+        "ttf": {
+          "path": "fonts/DotastraNova-ExtraBold.ttf",
+          "bytes": 6412
+        }
+      },
+      "900": {
+        "woff2": {
+          "path": "fonts/DotastraNova-Black.woff2",
+          "bytes": 1864
+        },
+        "ttf": {
+          "path": "fonts/DotastraNova-Black.ttf",
+          "bytes": 6428
+        }
+      }
+    },
+    "Dotastra Roma": {
+      "100": {
+        "woff2": {
+          "path": "fonts/DotastraRoma-Thin.woff2",
+          "bytes": 1756
+        },
+        "ttf": {
+          "path": "fonts/DotastraRoma-Thin.ttf",
+          "bytes": 5788
+        }
+      },
+      "200": {
+        "woff2": {
+          "path": "fonts/DotastraRoma-ExtraLight.woff2",
+          "bytes": 1876
+        },
+        "ttf": {
+          "path": "fonts/DotastraRoma-ExtraLight.ttf",
+          "bytes": 5852
+        }
+      },
+      "300": {
+        "woff2": {
+          "path": "fonts/DotastraRoma-Light.woff2",
+          "bytes": 1840
+        },
+        "ttf": {
+          "path": "fonts/DotastraRoma-Light.ttf",
+          "bytes": 5792
+        }
+      },
+      "400": {
+        "woff2": {
+          "path": "fonts/DotastraRoma-Regular.woff2",
+          "bytes": 1860
+        },
+        "ttf": {
+          "path": "fonts/DotastraRoma-Regular.ttf",
+          "bytes": 6208
+        }
+      },
+      "500": {
+        "woff2": {
+          "path": "fonts/DotastraRoma-Medium.woff2",
+          "bytes": 1864
+        },
+        "ttf": {
+          "path": "fonts/DotastraRoma-Medium.ttf",
+          "bytes": 6364
+        }
+      },
+      "600": {
+        "woff2": {
+          "path": "fonts/DotastraRoma-SemiBold.woff2",
+          "bytes": 1840
+        },
+        "ttf": {
+          "path": "fonts/DotastraRoma-SemiBold.ttf",
+          "bytes": 6380
+        }
+      },
+      "700": {
+        "woff2": {
+          "path": "fonts/DotastraRoma-Bold.woff2",
+          "bytes": 1876
+        },
+        "ttf": {
+          "path": "fonts/DotastraRoma-Bold.ttf",
+          "bytes": 6276
+        }
+      },
+      "800": {
+        "woff2": {
+          "path": "fonts/DotastraRoma-ExtraBold.woff2",
+          "bytes": 1908
+        },
+        "ttf": {
+          "path": "fonts/DotastraRoma-ExtraBold.ttf",
+          "bytes": 6344
+        }
+      },
+      "900": {
+        "woff2": {
+          "path": "fonts/DotastraRoma-Black.woff2",
+          "bytes": 1872
+        },
+        "ttf": {
+          "path": "fonts/DotastraRoma-Black.ttf",
+          "bytes": 6448
+        }
+      }
+    }
+  }
+}

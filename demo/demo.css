@@ -1,0 +1,98 @@
+/* What is Dotastra's own on the family's pages. */
+.big, .styles td, .chosen-pair, .chars .grid button { font-synthesis: none; }
+.stage { margin-top: 12px; }
+/* The two lines share one fixed height, so showing one family moves nothing below. */
+.type { --box: clamp(132px, 24vh, 240px); --label: var(--control-height); display: flex; flex-direction: column; gap: 8px; height: calc(2 * (var(--box) + var(--label)) + 20px); --size: 88px; --spacing: 0em; }
+.type-line { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+.type-head { display: flex; align-items: center; gap: 8px; height: var(--label); }
+.type-head > label { white-space: nowrap; }
+.type-head .save { flex: 1; flex-wrap: nowrap; justify-content: flex-end; gap: 6px; min-width: 0; margin: 0; }
+.type-head .save .fam-button { min-height: var(--label); }
+/* The word and the status share one place, so the status needs no room of its own on a phone. */
+.save-word { flex: 1; display: grid; justify-items: end; min-width: 0; white-space: nowrap; }
+.save-word > * { grid-area: 1 / 1; margin: 0; }
+.saved:not(:empty) + .fam-label { visibility: hidden; }
+.type .big { display: block; flex: 1; min-height: 0; width: 100%; resize: none; border: 1px solid var(--rule); border-radius: 12px; padding: 10px 14px; background: #fffdf5; color: #101d29; font-weight: var(--weight, 700); font-size: var(--size); line-height: 1.2; letter-spacing: var(--spacing); font-synthesis: none; overflow: auto; }
+#type-nova, #chosen-nova, .chars .sign { font-family: "Dotastra Nova", sans-serif; }
+#type-roma, #chosen-roma { font-family: "Dotastra Roma", sans-serif; }
+.says { margin: 8px 0 0; min-height: 1.6em; overflow-wrap: anywhere; }
+.type[data-paper="dark"] .big { background: #101d29; color: #fffdf5; border-color: #3a4a58; }
+.type[data-paper="none"] .big { background: repeating-conic-gradient(#d8d5ca 0 25%, #fffdf5 0 50%) 0 0 / 16px 16px; }
+.missing { min-height: 1.4em; margin: 0; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; }
+.range input { width: min(220px, 40vw); min-height: var(--control-height); accent-color: var(--primary); }
+.range output { display: inline-block; min-width: 6.5rem; font-variant-numeric: tabular-nums; }
+
+/* Nine weights in one row, on a phone too. */
+.weights { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); max-width: 100%; }
+.weights button { min-width: 0; padding-inline: 9px; }
+@media (max-width: 560px) { .weights { width: 100%; } .weights button { padding-inline: 0; font-size: .85rem; } }
+
+.chars { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; align-items: start; }
+.chars-list { display: grid; gap: 12px; min-width: 0; }
+.chars .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 6px; }
+.chars .grid button { display: grid; gap: 8px; justify-items: center; padding: 14px 4px 6px; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); color: var(--ink); overflow: hidden; }
+.chars .sign { font-size: 34px; line-height: 1; font-weight: var(--weight); }
+.chars .plain { font-size: .85rem; line-height: 1.2; color: var(--muted); }
+.chars .grid button[aria-pressed="true"] { border-color: var(--on); box-shadow: inset 0 0 0 2px var(--on); }
+.chosen-name { margin: 0; text-align: center; font-size: 1.6rem; font-weight: 700; }
+.chosen-pair { display: grid; gap: 14px; justify-items: center; text-align: center; }
+.chosen-pair > div { display: grid; gap: 4px; }
+.chosen-pair [id] { font-size: 7.5rem; line-height: 1.15; font-weight: var(--weight); }
+
+.styles { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.styles th:first-child { width: 7.5rem; }
+.styles th, .styles td { border: 0; }
+.styles th { padding: 8px 10px 8px 0; text-align: left; font-size: .85rem; color: var(--muted); font-weight: 600; }
+.styles th span { display: block; font-weight: 400; }
+.styles td { padding: 10px 12px 10px 0; font-size: clamp(12px, 3.3vw, 38px); }
+.styles tbody tr { border-top: 1px solid var(--rule); font-size: clamp(12px, 3.3vw, 38px); }
+.one-style { margin-top: 12px; }
+
+.files a { text-decoration: none; }
+.steps { margin: 12px 0; padding-left: 1.4rem; }
+.steps li { margin: 6px 0; }
+.steps li > span { color: inherit; font-size: 1rem; }
+.steps pre { margin: 6px 0; padding: 10px 12px; overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); }
+
+/* Full screen: the same part of the page with the whole window to itself. */
+.full { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 12px 16px 16px; border: 0; background: var(--page); color: var(--ink); }
+.full[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 8px; }
+#full-close { justify-self: end; }
+#full-body { min-height: 0; overflow: auto; margin: -6px; padding: 6px; }
+.full [data-full] { display: none; }
+.full > #full-body > .fam-panel { height: 100%; display: flex; flex-direction: column; }
+.full .type { flex: 1; height: auto; min-height: 320px; }
+.more h3 { margin: 16px 0 8px; font-size: 1rem; }
+.more a:not(.fam-button) { text-underline-offset: 2px; }
+.comes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0; }
+/* Seven cards: four and three on a desk, pairs and a full row between, one column on a phone. */
+@media (min-width: 620px) { .comes { grid-template-columns: repeat(2, minmax(0, 1fr)); } .comes > div:last-child { grid-column: 1 / -1; } }
+@media (min-width: 900px) { .comes { grid-template-columns: repeat(12, minmax(0, 1fr)); } .comes > div { grid-column: span 3; } .comes > div:nth-child(n + 5), .comes > div:last-child { grid-column: span 4; } }
+.comes > div { border: 1px solid var(--rule); border-radius: 12px; padding: 10px 12px; }
+.comes dt { font-weight: 700; }
+.comes dt a { display: inline-flex; align-items: center; min-height: var(--control-height); }
+.comes dd { margin: 0; color: var(--muted); font-size: .9rem; }
+
+.embed-options { display: grid; gap: 8px; }
+.embed-options textarea { flex: 1 1 12rem; }
+
+@media (pointer: coarse) { .type { --label: 44px; } .type-head .save .fam-button { min-width: 44px; padding-inline: 10px; } }
+
+@media (max-width: 760px) {
+  .missing { min-height: 2.8em; }
+  .chars { grid-template-columns: minmax(0, 1fr); }
+  .chosen { order: -1; }
+  .chosen-pair { grid-template-columns: 1fr 1fr; }
+  .chosen-pair [id] { font-size: 5rem; }
+  .styles th:first-child { width: 4.6rem; }
+}
+
+html[lang="en"] [data-l="ja"], html[lang="ja"] [data-l="en"] { display: none; }
+/* The links sit beside the title in both languages, or on a narrower window in a row of their own in both. */
+header .intro { flex: 1 1 0; min-height: 7rem; }
+header .name a { white-space: nowrap; }
+@media (max-width: 1079px) { header .intro { flex-basis: 100%; min-height: 5.5rem; } }
+@media (max-width: 799px) { header .intro { min-height: 7rem; } }
+@media (max-width: 599px) { header .intro { min-height: 8.25rem; } }
+@media (max-width: 389px) { header .intro { min-height: 9.75rem; } }

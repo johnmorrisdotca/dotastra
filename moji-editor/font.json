@@ -1,0 +1,58 @@
+{
+  "format": "moji-editor/font/1",
+  "name": "Dotastra",
+  "weights": {
+    "NovaThin": "fonts/DotastraNova-Thin.ttf",
+    "NovaExtraLight": "fonts/DotastraNova-ExtraLight.ttf",
+    "NovaLight": "fonts/DotastraNova-Light.ttf",
+    "NovaRegular": "fonts/DotastraNova-Regular.ttf",
+    "NovaMedium": "fonts/DotastraNova-Medium.ttf",
+    "NovaSemiBold": "fonts/DotastraNova-SemiBold.ttf",
+    "NovaBold": "fonts/DotastraNova-Bold.ttf",
+    "NovaExtraBold": "fonts/DotastraNova-ExtraBold.ttf",
+    "NovaBlack": "fonts/DotastraNova-Black.ttf",
+    "RomaThin": "fonts/DotastraRoma-Thin.ttf",
+    "RomaExtraLight": "fonts/DotastraRoma-ExtraLight.ttf",
+    "RomaLight": "fonts/DotastraRoma-Light.ttf",
+    "RomaRegular": "fonts/DotastraRoma-Regular.ttf",
+    "RomaMedium": "fonts/DotastraRoma-Medium.ttf",
+    "RomaSemiBold": "fonts/DotastraRoma-SemiBold.ttf",
+    "RomaBold": "fonts/DotastraRoma-Bold.ttf",
+    "RomaExtraBold": "fonts/DotastraRoma-ExtraBold.ttf",
+    "RomaBlack": "fonts/DotastraRoma-Black.ttf"
+  },
+  "guides": [
+    {
+      "y": 0,
+      "label": "cap height"
+    },
+    {
+      "y": 350,
+      "label": "middle"
+    },
+    {
+      "y": 700,
+      "label": "baseline"
+    }
+  ],
+  "preview": "THE QUICK BROWN FOX",
+  "references": "DEKO",
+  "ghostInk": "left",
+  "view": {
+    "ghosts": "beside",
+    "other": "beside",
+    "rulers": true,
+    "shape": true,
+    "built": false,
+    "guides": true,
+    "raw": false,
+    "extremes": true,
+    "names": true,
+    "locks": {
+      "0044": [
+        1065,
+        0
+      ]
+    }
+  }
+}

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--family:head-->
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="index.css" />
+    <link rel="stylesheet" href="family.css" />
+    <link rel="stylesheet" href="demo.css" />
+  </head>
+  <body>
+    <main>
+      <!--family:header--><!--frame:header-->
+
+      <section class="fam-panels stage" id="stage" aria-labelledby="stage-h">
+        <div class="fam-panel">
+          <h2 id="stage-h" class="fam-sr" data-say="stage"></h2>
+          <div class="fam-actions">
+            <a class="fam-button" data-primary="true" href="{{ZIP}}" data-say="download" data-testid="download"></a>
+            <a class="fam-button" href="#downloads" data-say="allFiles"></a>
+            <span class="fam-muted" data-say="free"></span>
+          </div>
+          <div class="type" id="type">
+            <div class="type-line" data-family="nova">
+              <div class="type-head">
+                <label class="fam-label" for="type-nova">Nova <span class="weight-now"></span></label>
+                <div class="fam-row save" role="group" data-say-label="saveNova">
+                  <span class="save-word">
+                    <output class="fam-fine saved" data-testid="saved-nova"></output>
+                    <span class="fam-label" data-say="save"></span>
+                  </span>
+                  <button type="button" class="fam-button" data-save="png" disabled>PNG</button>
+                  <button type="button" class="fam-button" data-save="svg" disabled>SVG</button>
+                  <button type="button" class="fam-button" data-save="pdf" disabled>PDF</button>
+                </div>
+              </div>
+              <textarea id="type-nova" class="big" rows="2" spellcheck="false" data-say-label="typeNova" data-testid="type-nova"></textarea>
+            </div>
+            <div class="type-line" data-family="roma">
+              <div class="type-head">
+                <label class="fam-label" for="type-roma">Roma <span class="weight-now"></span></label>
+                <div class="fam-row save" role="group" data-say-label="saveRoma">
+                  <span class="save-word">
+                    <output class="fam-fine saved" data-testid="saved-roma"></output>
+                    <span class="fam-label" data-say="save"></span>
+                  </span>
+                  <button type="button" class="fam-button" data-save="png" disabled>PNG</button>
+                  <button type="button" class="fam-button" data-save="svg" disabled>SVG</button>
+                  <button type="button" class="fam-button" data-save="pdf" disabled>PDF</button>
+                </div>
+              </div>
+              <textarea id="type-roma" class="big" rows="2" spellcheck="false" data-say-label="typeRoma" data-testid="type-roma"></textarea>
+            </div>
+          </div>
+          <p class="says"><span class="fam-label" data-say="says"></span> <span id="says" data-testid="says"></span></p>
+          <p class="fam-fine missing" id="missing" role="status" data-testid="missing"></p>
+          <div class="controls">
+            <div class="fam-row weight-row">
+              <span class="fam-label" data-say="weight"></span>
+              <div class="fam-seg weights" role="group" data-say-label="weight" data-weights="stage"></div>
+            </div>
+            <div class="fam-row">
+              <span class="fam-label" data-say="family"></span>
+              <div class="fam-seg" role="group" data-say-label="family" data-choice="show">
+                <button type="button" data-value="both" aria-pressed="true" data-say="both"></button>
+                <button type="button" data-value="nova" aria-pressed="false">Nova</button>
+                <button type="button" data-value="roma" aria-pressed="false">Roma</button>
+              </div>
+            </div>
+            <div class="fam-row">
+              <span class="fam-label" data-say="paper"></span>
+              <div class="fam-seg" role="group" data-say-label="paper" data-choice="paper">
+                <button type="button" data-value="light" aria-pressed="false" data-say="light"></button>
+                <button type="button" data-value="dark" aria-pressed="false" data-say="dark"></button>
+                <button type="button" data-value="none" aria-pressed="false" data-say="paperNone"></button>
+              </div>
+            </div>
+            <label class="fam-row range"><span class="fam-label" data-say="size"></span><input type="range" id="size" min="24" max="160" step="1" /><output id="size-out"></output></label>
+            <label class="fam-row range"><span class="fam-label" data-say="spacing"></span><input type="range" id="spacing" min="-50" max="300" step="5" /><output id="spacing-out"></output></label>
+            <button type="button" class="fam-button" data-full="stage" data-say="full" data-testid="full-type"></button>
+            <div class="fam-row">
+              <span class="fam-label" data-say="samples"></span>
+              <div class="fam-actions" id="samples" role="group" data-say-label="samples"></div>
+              <button type="button" class="fam-button" id="reset" data-say="reset" disabled></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="more" id="characters" aria-labelledby="characters-h">
+        <h2 id="characters-h" data-heading="characters"></h2>
+        <p data-say="charactersLede"></p>
+        <div class="chars">
+          <div class="chars-list">
+            <div class="fam-row weight-row">
+              <span class="fam-label" data-say="weight"></span>
+              <div class="fam-seg weights" role="group" data-say-label="weight" data-weights="chars"></div>
+            </div>
+            <div class="grid" id="grid" data-testid="grid"></div>
+            <p class="fam-fine" data-say="numbersRule"></p>
+          </div>
+          <div class="chosen fam-panels" role="group" data-say-label="chosen" data-testid="chosen">
+            <div class="fam-panel">
+              <p class="chosen-name" id="chosen-char" data-testid="chosen-char"></p>
+              <div class="chosen-pair" aria-hidden="true">
+                <div><span id="chosen-nova"></span><span class="fam-fine">Nova</span></div>
+                <div><span id="chosen-roma"></span><span class="fam-fine">Roma</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="more" id="styles" aria-labelledby="styles-h">
+        <h2 id="styles-h" data-heading="styles"></h2>
+        <p data-say="stylesLede"></p>
+        {{STYLES}}
+      </section>
+
+      <section class="more" id="downloads" aria-labelledby="downloads-h">
+        <h2 id="downloads-h" data-heading="downloads"></h2>
+        <p data-say="downloadsLede"></p>
+        <div class="fam-actions files">
+          <a class="fam-button" data-primary="true" href="{{ZIP}}" data-say="zip"></a>
+          <a class="fam-button" href="OFL.txt" data-say="licenceFile"></a>
+          <a class="fam-button" href="{{RELEASE}}" data-say="release"></a>
+        </div>
+        <div class="controls one-style">
+          <div class="fam-seg" role="group" data-say-label="family" data-choice="fileFamily">
+            <button type="button" data-value="nova" aria-pressed="true">Nova</button>
+            <button type="button" data-value="roma" aria-pressed="false">Roma</button>
+          </div>
+          <div class="fam-seg weights" role="group" data-say-label="weight" data-weights="files"></div>
+          <div class="fam-actions files">
+            <a class="fam-button" id="file-ttf" download>TTF</a>
+            <a class="fam-button" id="file-woff2" download>WOFF2</a>
+            <span class="fam-muted" id="file-name"></span>
+          </div>
+        </div>
+        <h3 id="install" data-heading="install"></h3>
+        <div class="fam-seg" role="group" data-say-label="install" data-choice="system">
+          <button type="button" data-value="mac" aria-pressed="true">Mac</button>
+          <button type="button" data-value="windows" aria-pressed="false">Windows</button>
+          <button type="button" data-value="linux" aria-pressed="false">Linux</button>
+        </div>
+        <ol class="steps" data-testid="steps">
+          <li><span data-say="stepDownload"></span></li>
+          <li data-system="mac"><span data-say="stepMac"></span></li>
+          <li data-system="windows" hidden><span data-say="stepWindows"></span></li>
+          <li data-system="linux" hidden><span data-say="stepLinux"></span><pre><code>mkdir -p ~/.local/share/fonts
+cp Dotastra*.ttf ~/.local/share/fonts/
+fc-cache -f</code></pre></li>
+          <li><span data-say="stepUse"></span></li>
+        </ol>
+        <p class="fam-fine"><a href="docs/guides/desktop.html" id="install-more" data-say="stepMore"></a></p>
+      </section>
+
+      <section class="more" id="about" aria-labelledby="about-h">
+        <h2 id="about-h" data-heading="about"></h2>
+        <p data-say="aboutStory"></p>
+        <p data-say="aboutFamilies"></p>
+        <p data-say="aboutLimits"></p>
+        <p data-say="aboutOpen"></p>
+        <p class="fam-fine"><span data-say="sisters"></span> <a href="{{ASANOVA}}">Asanova</a> · <a href="{{MICROMA}}">Microma JP</a></p>
+        <h3 data-heading="comes"></h3>
+        <dl class="comes">
+          <div><dt><a href="./" data-say="pageDemo"></a></dt><dd data-say="comesDemo"></dd></div>
+          <div><dt><a href="builder.html" data-say="pageBuilder"></a></dt><dd data-say="comesBuilder"></dd></div>
+          <div><dt><a href="#downloads" data-say="downloads"></a></dt><dd data-say="comesDownloads"></dd></div>
+          <div><dt><a href="{{EMBED}}" data-say="pageEmbed"></a></dt><dd data-say="comesEmbed"></dd></div>
+          <div><dt><a href="docs/" data-say="pageDocs"></a></dt><dd data-say="comesDocs"></dd></div>
+          <div><dt><a href="https://www.npmjs.com/package/@johnmorrisdotca/dotastra">npm</a></dt><dd data-say="comesNpm"></dd></div>
+          <div><dt><a href="{{EDITOR}}" data-say="pageEditor"></a></dt><dd data-say="comesEditor"></dd></div>
+        </dl>
+      </section>
+
+      <section class="more" id="embed" aria-labelledby="embed-h">
+        <h2 id="embed-h" class="fam-sr" data-say="pageEmbed"></h2>
+        <kazoku-embed-panel id="panel" heading kinds="html module react vue angular svelte iframe" docs-href="docs/" sizes="32 48 72 96" size="48" aspect="0.6"></kazoku-embed-panel>
+      </section>
+
+      <dialog class="full" id="full" data-testid="full">
+        <button type="button" class="fam-button" id="full-close" data-say="close"></button>
+        <div id="full-body"></div>
+      </dialog>
+
+      <!--frame:credits-->
+      <!--family:unreviewed-->
+      <!--family:footer-->
+    </main>
+    <!--family:script-->
+    <script src="type-save.js"></script>
+    <script type="module" src="kazoku-parts.js"></script>
+    <script type="module" src="demo.js"></script>
+  </body>
+</html>

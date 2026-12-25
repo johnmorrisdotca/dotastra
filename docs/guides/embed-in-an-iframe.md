@@ -1,0 +1,46 @@
+---
+title: Embed it with an iframe
+section: how-to
+order: 6
+description: Show a line set in Dotastra on any page with one iframe and no script.
+---
+
+The demo site has a page made to be framed, `embed.html`. It draws the text in its address, so your own page needs no font files and no script.
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dotastra in an iframe</title>
+  </head>
+  <body>
+    <iframe
+      src="https://johnmorrisdotca.github.io/dotastra/embed.html?text=DOTASTRA&family=roma&weight=700&size=64&spacing=40&ink=ef3d21&paper=f7f4e9"
+      title="DOTASTRA, set in Dotastra Roma"
+      width="640"
+      height="160"
+      loading="lazy"
+      style="border: 0"
+    ></iframe>
+  </body>
+</html>
+```
+
+## What the address can say
+
+| Parameter | What it sets |
+|---|---|
+| `text` | The words to show |
+| `family` | `nova` or `roma` |
+| `weight` | `100` to `900`, in hundreds |
+| `size` | The size of the letters in pixels |
+| `spacing` | Extra space between letters, in thousandths of the type size, from `-200` to `500` |
+| `ink` | The colour of the letters, as six hex digits with no `#` |
+| `paper` | The colour behind them, the same way; without it the background is clear |
+| `lang` | `en` or `ja`, the language of the credit line under the words |
+
+Encode the text as in any address: a space is `%20`. The text can be up to 500 characters and the size runs from 8 to 400.
+
+Give the iframe a `title` that says what the words are. Most readers cannot read the signs, and a screen reader announces the title. Set a `width` and `height` that fit the line.

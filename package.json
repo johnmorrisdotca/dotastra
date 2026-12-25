@@ -1,0 +1,145 @@
+{
+  "name": "@johnmorrisdotca/dotastra",
+  "version": "0.2.0",
+  "description": "Dotastra ドタストラ — alphabet of bars and round dots, as two font families in nine weights each: A to Z and 0 to 9. Open source (OFL), WOFF2 and TTF, for the web and the desktop.",
+  "license": "OFL-1.1",
+  "author": "John Morris <john@johnmorris.ca>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/johnmorrisdotca/dotastra.git"
+  },
+  "homepage": "https://johnmorrisdotca.github.io/dotastra/",
+  "bugs": {
+    "url": "https://github.com/johnmorrisdotca/dotastra/issues"
+  },
+  "packageManager": "pnpm@10.34.10",
+  "main": "./index.css",
+  "style": "./index.css",
+  "types": "./styles.d.ts",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./styles.d.ts",
+      "default": "./index.css"
+    },
+    "./index.css": {
+      "types": "./styles.d.ts",
+      "default": "./index.css"
+    },
+    "./nova.css": {
+      "types": "./styles.d.ts",
+      "default": "./nova.css"
+    },
+    "./roma.css": {
+      "types": "./styles.d.ts",
+      "default": "./roma.css"
+    },
+    "./fonts/*": "./fonts/*",
+    "./metadata.json": "./metadata.json",
+    "./unicode.json": "./unicode.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "fonts/",
+    "index.css",
+    "nova.css",
+    "roma.css",
+    "styles.d.ts",
+    "metadata.json",
+    "unicode.json",
+    "OFL.txt",
+    "builder.html",
+    "builder-data.js",
+    "type-save.js",
+    "docs/design-rules.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "CODE_OF_CONDUCT.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "python sources/build.py && python sources/metadata.py && python sources/builder_data.py",
+    "check": "python sources/check.py && python sources/metadata.py --check && python sources/builder_data.py --check && python sources/package_check.py",
+    "site": "node scripts/site.mjs && kazoku-family-css site",
+    "dev": "pnpm site && node scripts/serve.mjs 9550",
+    "test": "node --test test/*.test.mjs",
+    "test:demo": "pnpm site && playwright test",
+    "screenshots": "pnpm site && node scripts/readme-pictures.mjs",
+    "check:standard": "node scripts/check-standard.mjs",
+    "family:readme": "kazoku-family-readme",
+    "docs:site": "node -e \"require('node:fs').mkdirSync('dist',{recursive:true})\" && kazoku-docs-site build && node scripts/docs-fix.mjs",
+    "docs:check": "node -e \"require('node:fs').mkdirSync('dist',{recursive:true})\" && kazoku-docs-site check",
+    "test:usage": "node scripts/check-usage.mjs"
+  },
+  "keywords": [
+    "dotastra",
+    "dotastra-nova",
+    "dotastra-roma",
+    "font",
+    "typeface",
+    "display-font",
+    "webfont",
+    "desktop-font",
+    "self-hosted",
+    "ofl",
+    "css",
+    "css-font-face",
+    "woff2",
+    "ttf",
+    "truetype",
+    "opentype",
+    "alphabet",
+    "cipher",
+    "cipher-alphabet",
+    "secret-writing",
+    "constructed-script",
+    "writing-system",
+    "symbols",
+    "dots",
+    "bars",
+    "dots-and-bars",
+    "geometric",
+    "minimal",
+    "latin",
+    "numerals",
+    "thin",
+    "bold",
+    "font-weights",
+    "science-fiction",
+    "lettering",
+    "puzzle",
+    "typescript",
+    "フォント",
+    "書体",
+    "暗号"
+  ],
+  "devDependencies": {
+    "@angular/common": "^22.3.3",
+    "@angular/compiler": "^22.3.3",
+    "@angular/core": "^22.3.3",
+    "@angular/platform-browser": "^22.3.3",
+    "@axe-core/playwright": "4.14.1",
+    "@johnmorrisdotca/kazoku-ui": "^1.22.0",
+    "@playwright/test": "1.64.0",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "css-loader": "^7.1.5",
+    "esbuild": "^0.28.2",
+    "marked": "^18.4.2",
+    "pagefind": "^1.6.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "rxjs": "^7.8.2",
+    "style-loader": "^4.0.0",
+    "svelte": "^5.61.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.4",
+    "vue": "^3.5.47",
+    "webpack": "^5.113.0"
+  }
+}

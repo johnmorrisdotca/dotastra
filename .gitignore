@@ -1,0 +1,11 @@
+.work/
+.venv/
+__pycache__/
+node_modules/
+dist/
+*.tgz
+.DS_Store
+site/
+test-results/
+.usage/
+.docs-examples/
