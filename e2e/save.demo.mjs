@@ -66,8 +66,9 @@ test("the saved words are as wide as the browser sets them", async ({ page }) =>
   const shown = await page.evaluate(() => {
     const size = Number(document.getElementById("size").value);
     const context = document.createElement("canvas").getContext("2d");
-    context.font = `700 ${size}px "Dotastra Nova"`;
-    return context.measureText("PP CC DOTASTRA").width + 0.2 * size;
+    // At 1000px a font unit is a pixel, so no system rounds the widths of the letters.
+    context.font = '700 1000px "Dotastra Nova"';
+    return (context.measureText("PP CC DOTASTRA").width * size) / 1000 + 0.2 * size;
   });
   // A box too narrow for the words breaks them, and so does the file.
   const lines = new Set([...svg.matchAll(/translate\([\d.]+ ([\d.]+)\)/g)].map((match) => match[1])).size;
