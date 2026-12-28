@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { KANA, SAMPLE, WEIGHTS } from "../demo/words.mjs";
 
-const PAGES = { home: "./", builder: "builder.html", embed: `embed.html?text=${SAMPLE}&paper=fffdf5&ink=101d29` };
+const PAGES = { home: "./", letters: "./#letters", fonts: "./#more", download: "./#download", builder: "builder.html", embed: `embed.html?text=${SAMPLE}&paper=fffdf5&ink=101d29` };
 
 const watch = (page) => {
   const problems = [];
@@ -12,7 +12,8 @@ const watch = (page) => {
   return problems;
 };
 const open = async (page, path, lang) => {
-  await page.goto(`${path}${path.includes("?") ? "&" : "?"}lang=${lang}`);
+  const [address, hash = ""] = path.split("#");
+  await page.goto(`${address}${address.includes("?") ? "&" : "?"}lang=${lang}${hash && `#${hash}`}`);
   await page.evaluate(() => document.fonts.ready);
   await expect(page.locator("html")).toHaveAttribute("lang", lang);
 };
@@ -83,6 +84,7 @@ test("choosing a family moves nothing below", async ({ page }) => {
 
 test("all 36 letters and numbers are there, and one is chosen by pointer and by keyboard", async ({ page }) => {
   await open(page, "./", "en");
+  await page.locator("#tab-letters").click();
   const cells = page.locator("#grid button:visible");
   await expect(cells).toHaveCount(36);
   await page.locator('#grid [data-character="K"]').click();
@@ -94,6 +96,7 @@ test("all 36 letters and numbers are there, and one is chosen by pointer and by 
 
 test("the 46 kana are there with their sounds, and the font has every one", async ({ page }) => {
   await open(page, "./", "en");
+  await page.locator("#tab-letters").click();
   await page.locator("[data-choice=set]").getByRole("button", { name: "Kana" }).click();
   await expect(page.locator("#grid button:visible")).toHaveCount(46);
   await expect(page.getByTestId("chosen-char")).toHaveText("あ a");
@@ -106,6 +109,7 @@ test("the 46 kana are there with their sounds, and the font has every one", asyn
   await page.keyboard.press(desk ? "ArrowDown" : "ArrowRight");
   await expect(page.locator('#grid [data-character="ゆ"]')).toBeFocused();
   expect((await new AxeBuilder({ page }).include("#characters").analyze()).violations.map((one) => one.id)).toEqual([]);
+  await page.locator("#tab-type").click();
   await page.getByTestId("type-nova").fill(Object.keys(KANA).join(""));
   await expect(page.getByTestId("missing")).toHaveText("");
   await page.getByTestId("type-nova").fill("さくらガ");
@@ -114,6 +118,7 @@ test("the 46 kana are there with their sounds, and the font has every one", asyn
 
 test("every style can be downloaded by itself", async ({ page, request }) => {
   await open(page, "./", "en");
+  await page.locator("#tab-download").click();
   const found = new Set();
   for (const family of ["nova", "roma"]) {
     await page.locator(`[data-choice=fileFamily] [data-value=${family}]`).click();
@@ -150,6 +155,7 @@ test("the embed page draws what its address says", async ({ page }) => {
 
 test("the embed panel writes the font's code for every way a page is made", async ({ page }) => {
   await open(page, "./", "en");
+  await page.locator("#tab-download").click();
   const panel = page.locator("kazoku-embed-panel");
   await panel.locator('[data-value="roma"]').click();
   for (const tab of ["HTML", "ES module", "React", "Vue", "Angular", "Svelte", "iframe"]) {
@@ -175,6 +181,7 @@ test("the type fills the window with its controls, and goes back", async ({ page
 
 test("each system shows its own install steps", async ({ page }) => {
   await open(page, "./", "en");
+  await page.locator("#tab-download").click();
   for (const [system, words] of [["mac", "Font Book"], ["windows", "right-click"], ["linux", "fc-cache"]]) {
     await page.locator(`[data-choice=system] [data-value=${system}]`).click();
     await expect(page.getByTestId("steps")).toContainText(words, { useInnerText: true });

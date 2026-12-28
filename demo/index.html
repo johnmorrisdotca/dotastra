@@ -9,8 +9,9 @@
   </head>
   <body>
     <main>
-      <!--family:header--><!--frame:header-->
-
+      <!--family:header-->
+      <!--family:tabs-->
+      <!--tab:type-->
       <section class="fam-panels stage" id="stage" aria-labelledby="stage-h">
         <div class="fam-panel">
           <h2 id="stage-h" class="fam-sr" data-say="stage"></h2>
@@ -19,7 +20,7 @@
             <a class="fam-button" href="#downloads" data-say="allFiles"></a>
             <span class="fam-muted" data-say="free"></span>
           </div>
-          <div class="type" id="type">
+          <div class="type" id="typing">
             <div class="type-line" data-family="nova">
               <div class="type-head">
                 <label class="fam-label" for="type-nova">Nova <span class="weight-now"></span></label>
@@ -85,7 +86,7 @@
           </div>
         </div>
       </section>
-
+      <!--tab:letters-->
       <section class="more" id="characters" aria-labelledby="characters-h">
         <h2 id="characters-h" data-heading="characters"></h2>
         <p data-say="charactersLede"></p>
@@ -120,7 +121,7 @@
         <p data-say="stylesLede"></p>
         {{STYLES}}
       </section>
-
+      <!--tab:download-->
       <section class="more" id="downloads" aria-labelledby="downloads-h">
         <h2 id="downloads-h" data-heading="downloads"></h2>
         <p data-say="downloadsLede"></p>
@@ -159,6 +160,13 @@ fc-cache -f</code></pre></li>
         <p class="fam-fine"><a href="docs/guides/desktop.html" id="install-more" data-say="stepMore"></a></p>
       </section>
 
+      <!--family:install-->
+
+      <section class="more" id="embed" aria-labelledby="embed-h">
+        <h2 id="embed-h" class="fam-sr" data-say="pageEmbed"></h2>
+        <kazoku-embed-panel id="panel" heading kinds="html module react vue angular svelte iframe" docs-href="docs/" sizes="32 48 72 96" size="48" aspect="0.6"></kazoku-embed-panel>
+      </section>
+
       <section class="more" id="about" aria-labelledby="about-h">
         <h2 id="about-h" data-heading="about"></h2>
         <p data-say="aboutStory"></p>
@@ -177,18 +185,13 @@ fc-cache -f</code></pre></li>
           <div><dt><a href="{{EDITOR}}" data-say="pageEditor"></a></dt><dd data-say="comesEditor"></dd></div>
         </dl>
       </section>
-
-      <section class="more" id="embed" aria-labelledby="embed-h">
-        <h2 id="embed-h" class="fam-sr" data-say="pageEmbed"></h2>
-        <kazoku-embed-panel id="panel" heading kinds="html module react vue angular svelte iframe" docs-href="docs/" sizes="32 48 72 96" size="48" aspect="0.6"></kazoku-embed-panel>
-      </section>
+      <!--/family:tabs-->
 
       <dialog class="full" id="full" data-testid="full">
         <button type="button" class="fam-button" id="full-close" data-say="close"></button>
         <div id="full-body"></div>
       </dialog>
 
-      <!--frame:credits-->
       <!--family:unreviewed-->
       <!--family:footer-->
     </main>

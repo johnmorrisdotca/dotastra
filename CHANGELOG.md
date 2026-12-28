@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-28
+
+- The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。
+
 ## [0.3.0] - 2026-12-28
 
 - The 46 basic hiragana, in both families and all nine weights. Kana that start with the same sound share a shape, and the marks on it give the vowel. The demo, the builder and the reading guide have them too.
