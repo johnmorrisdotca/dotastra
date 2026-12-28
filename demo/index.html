@@ -91,12 +91,17 @@
         <p data-say="charactersLede"></p>
         <div class="chars">
           <div class="chars-list">
+            <div class="fam-seg" role="group" data-say-label="set" data-choice="set">
+              <button type="button" data-value="letters" aria-pressed="true" data-say="setLetters"></button>
+              <button type="button" data-value="kana" aria-pressed="false" data-say="setKana"></button>
+            </div>
             <div class="fam-row weight-row">
               <span class="fam-label" data-say="weight"></span>
               <div class="fam-seg weights" role="group" data-say-label="weight" data-weights="chars"></div>
             </div>
             <div class="grid" id="grid" data-testid="grid"></div>
-            <p class="fam-fine" data-say="numbersRule"></p>
+            <p class="fam-fine" data-rule="letters" data-say="numbersRule"></p>
+            <p class="fam-fine" data-rule="kana" data-say="kanaRule" hidden></p>
           </div>
           <div class="chosen fam-panels" role="group" data-say-label="chosen" data-testid="chosen">
             <div class="fam-panel">

@@ -2,7 +2,7 @@
 title: How to read it
 section: tutorial
 order: 2
-description: Every letter and number, and the few ideas that make them easy to remember.
+description: Every letter, number and kana, and the few ideas that make them easy to remember.
 ---
 
 There are two parts, a **bar** and a **dot**. Look at which bars a sign has, then at where its dots sit.
@@ -17,7 +17,7 @@ There are two parts, a **bar** and a **dot**. Look at which bars a sign has, the
 - **An upright bar bent into a slant:** A, D and U. N is D with a dot. V is U with a dot.
 - **A pointed bar:** C opens to the right, and P is C mirrored. G is C with a dot, R is P with a dot, and K is C with two dots outside it.
 - **One slanted bar:** Y has one dot. X and Z have two, and lean opposite ways.
-- **Two level bars:** O is empty, S has one dot in the middle and Q has two.
+- **Two level bars:** O is empty, S has one dot in the middle, and in Q the right end of the top bar turns down.
 - **I** has no bar, only two dots.
 
 ## Numbers
@@ -28,5 +28,17 @@ There are two parts, a **bar** and a **dot**. Look at which bars a sign has, the
 |---|---|---|---|---|
 | One bar | 2 | 3 | 4 | 5 |
 | Two bars | 6 | 7 | 8 | 9 |
+
+## Kana
+
+![The 46 kana of Dotastra Nova, each with its hiragana and its sound](../images/kana.png)
+
+Type hiragana. **The first sound gives the shape:** ka, ki, ku, ke and ko are all one shape. **The marks give the vowel:**
+
+| a | i | u | e | o |
+|---|---|---|---|---|
+| no mark | a dot | a stroke | a stroke and a dot | two strokes |
+
+The first mark is above the shape, or on its left. The second is underneath, or on its right. In some kana a stroke runs on from the shape, as in す and ほ. The n sound (ん) has a shape of its own.
 
 The [design rules](../design-rules.md) list what each character is made of.

@@ -1,7 +1,7 @@
 {
   "name": "@johnmorrisdotca/dotastra",
   "version": "0.3.0",
-  "description": "Dotastra ドタストラ — alphabet of bars and round dots, as two font families in nine weights each: A to Z and 0 to 9. Open source (OFL), WOFF2 and TTF, for the web and the desktop.",
+  "description": "Dotastra ドタストラ — alphabet of bars and round dots, as two font families in nine weights each: A to Z, 0 to 9 and 46 kana. Open source (OFL), WOFF2 and TTF, for the web and the desktop.",
   "license": "OFL-1.1",
   "author": "John Morris <john@johnmorris.ca>",
   "repository": {
@@ -107,6 +107,8 @@
     "minimal",
     "latin",
     "numerals",
+    "kana",
+    "hiragana",
     "thin",
     "bold",
     "font-weights",
@@ -114,6 +116,7 @@
     "lettering",
     "puzzle",
     "typescript",
+    "ひらがな",
     "フォント",
     "書体",
     "暗号"

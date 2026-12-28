@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { SAMPLE, WEIGHTS } from "../demo/words.mjs";
+import { KANA, SAMPLE, WEIGHTS } from "../demo/words.mjs";
 
 const PAGES = { home: "./", builder: "builder.html", embed: `embed.html?text=${SAMPLE}&paper=fffdf5&ink=101d29` };
 
@@ -81,15 +81,35 @@ test("choosing a family moves nothing below", async ({ page }) => {
   }
 });
 
-test("all 36 characters are there, and one is chosen by pointer and by keyboard", async ({ page }) => {
+test("all 36 letters and numbers are there, and one is chosen by pointer and by keyboard", async ({ page }) => {
   await open(page, "./", "en");
-  const cells = page.locator("#grid button");
+  const cells = page.locator("#grid button:visible");
   await expect(cells).toHaveCount(36);
   await page.locator('#grid [data-character="K"]').click();
   await expect(page.getByTestId("chosen-char")).toHaveText("K");
   await page.keyboard.press("ArrowRight");
   await expect(page.getByTestId("chosen-char")).toHaveText("L");
   await expect(page.locator('#grid [data-character="L"]')).toBeFocused();
+});
+
+test("the 46 kana are there with their sounds, and the font has every one", async ({ page }) => {
+  await open(page, "./", "en");
+  await page.locator("[data-choice=set]").getByRole("button", { name: "Kana" }).click();
+  await expect(page.locator("#grid button:visible")).toHaveCount(46);
+  await expect(page.getByTestId("chosen-char")).toHaveText("あ a");
+  await page.locator('#grid [data-character="し"]').click();
+  await expect(page.getByTestId("chosen-char")).toHaveText("し shi");
+  const desk = page.viewportSize().width > 899;
+  await page.keyboard.press(desk ? "ArrowDown" : "ArrowRight");
+  await expect(page.getByTestId("chosen-char")).toHaveText("す su");
+  await page.locator('#grid [data-character="や"]').click();
+  await page.keyboard.press(desk ? "ArrowDown" : "ArrowRight");
+  await expect(page.locator('#grid [data-character="ゆ"]')).toBeFocused();
+  expect((await new AxeBuilder({ page }).include("#characters").analyze()).violations.map((one) => one.id)).toEqual([]);
+  await page.getByTestId("type-nova").fill(Object.keys(KANA).join(""));
+  await expect(page.getByTestId("missing")).toHaveText("");
+  await page.getByTestId("type-nova").fill("さくらガ");
+  await expect(page.getByTestId("missing")).toContainText("ガ");
 });
 
 test("every style can be downloaded by itself", async ({ page, request }) => {

@@ -135,7 +135,7 @@ await step("ES module on a canvas, bundled with esbuild", () => esbuildBuild("es
 
 await step("ES module in Node: metadata.json and unicode.json", () => {
   const out = execFileSync(process.execPath, [join(examples, "esm", "metadata.mjs")], { cwd: usage, encoding: "utf8" }).trim().split("\n");
-  must(out.join("|") === "Dotastra Nova, Dotastra Roma 9 64|fonts/DotastraNova-Bold.woff2|U+0020", `unexpected output: ${out.join("|")}`);
+  must(out.join("|") === "Dotastra Nova, Dotastra Roma 9 110|fonts/DotastraNova-Bold.woff2|U+0020", `unexpected output: ${out.join("|")}`);
 });
 
 await step("Vite", () => viteBuild("vite"));

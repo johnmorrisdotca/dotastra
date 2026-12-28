@@ -3,9 +3,9 @@
 <h1 align="center">Dotastra <sub>ドタストラ</sub></h1>
 
 <p align="center"><strong>A free, open-source alphabet made only of bars and round dots.</strong><br>
-Two font families, Dotastra Nova and Dotastra Roma, in nine weights each. A to Z and 0 to 9.</p>
+Two font families, Dotastra Nova and Dotastra Roma, in nine weights each. A to Z, 0 to 9 and 46 kana.</p>
 
-<p align="center" lang="ja"><strong>棒と丸い点だけで描いた、無料のオープンソースのアルファベットです。</strong><br>Dotastra Nova と Dotastra Roma の2つの書体に、それぞれ9つの太さがあります。A から Z と 0 から 9 が入っています。</p>
+<p align="center" lang="ja"><strong>棒と丸い点だけで描いた、無料のオープンソースのアルファベットです。</strong><br>Dotastra Nova と Dotastra Roma の2つの書体に、それぞれ9つの太さがあります。A から Z、0 から 9、ひらがなの基本の46文字が入っています。</p>
 
 <p align="center">
   <a href="https://github.com/johnmorrisdotca/dotastra/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/johnmorrisdotca/dotastra/actions/workflows/ci.yml/badge.svg?branch=main"></a>
@@ -43,6 +43,12 @@ A dot keeps the same distance from the bar beside it in every weight of a family
 **0 is a dot and 1 is a bar.** 2 to 5 have one bar, 6 to 9 have two. Even numbers have their dots underneath, odd numbers on top. The [reading guide](docs/guides/reading.md) goes through the letters.
 
 **0 は点が1つ、1 は棒が1本です。** 2 から 5 は棒が1本、6 から 9 は2本です。偶数の点は棒の下、奇数の点は棒の上にあります。文字については[読み方のガイド](docs/guides/ja/reading.md)で説明しています。
+
+<p align="center"><img src="https://raw.githubusercontent.com/johnmorrisdotca/dotastra/main/docs/images/kana.png" width="900" alt="The 46 kana of Dotastra Nova, each with its hiragana and its sound"></p>
+
+**Kana that start with the same sound share a shape, and the marks give the vowel.** a has no mark, i has a dot, u a stroke, e a stroke and a dot, and o two strokes.
+
+**かなは、行ごとに形が決まっていて、印で母音がわかります。** あ段は印なし、い段は点が1つ、う段は線が1本、え段は線1本と点1つ、お段は線が2本です。
 
 ## What comes with it / 用意しているもの
 
@@ -89,12 +95,12 @@ import "@johnmorrisdotca/dotastra";
 
 ## What is in the fonts / 収録文字
 
-- A to Z, 0 to 9 and the space, in 18 fonts. Lowercase types the same letters.
-- There is no punctuation and no kana yet.
+- A to Z, 0 to 9, the 46 basic hiragana and the space, in 18 fonts. Lowercase types the same letters.
+- There is no punctuation, no voiced or small kana such as が or っ, and no katakana yet.
 - Stylistic set 1 (`ss01`) types D, N and X as they were in the first sketch, where they looked the same as B, F and Z.
 
-- 18のフォントすべてに、A から Z、0 から 9、空白が入っています。小文字を打っても同じ形になります。
-- 句読点などの記号と、かなはまだありません。
+- 18のフォントすべてに、A から Z、0 から 9、ひらがなの基本の46文字、空白が入っています。小文字を打っても同じ形になります。
+- 句読点などの記号、「が」や「ぱ」のように点や丸が付く文字、「っ」のような小さい文字、カタカナは、まだありません。
 - スタイルセット 1（`ss01`）を使うと、D、N、X を最初のスケッチの形で表示します。このときは、B、F、Z と同じ形になります。
 
 ## Edit and build / 編集とビルド

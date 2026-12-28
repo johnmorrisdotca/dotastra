@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-28
+
+- The 46 basic hiragana, in both families and all nine weights. Kana that start with the same sound share a shape, and the marks on it give the vowel. The demo, the builder and the reading guide have them too.
+- Q has a new shape: the O with the right end of its top bar turned down, in place of the two dots.
+- ひらがなの基本の46文字を、2つの書体の9つの太さすべてに加えました。行ごとに決まった形があり、そこに付く印で母音がわかります。デモ、文字組みツール、読み方のガイドにも加えました。
+- Q の形を変えました。2つの点をなくし、O の上の棒の右端を下に折った形にしました。
+
 ## [0.2.0] - 2026-12-26
 
 - First public release: Dotastra Nova and Dotastra Roma, each in nine weights from Thin to Black, with A to Z and 0 to 9. The package has TTF and WOFF2 fonts and stylesheets, and the site has a demo, a builder, an embed page and guides.
