@@ -10,9 +10,9 @@ There are two parts, a **bar** and a **dot**. A character is told apart by which
 
 ## 1. Parts
 
-1. Only full bars and round dots. No short dashes, no other shapes.
+1. Only full bars and round dots. No short dashes, no other shapes. Kana (section 8) also have short strokes and rings.
 2. A bar is level, upright, slanted or bent. A bent bar has two arms and counts as two lines.
-3. At most two lines in a character. Lines never cross.
+3. At most two lines in a character. Lines never cross. In Q the right end of the top bar turns down; that tick belongs to the bar and is not a line of its own.
 4. At most three dots. Two or fewer is better.
 5. All dots in a style are the same size. All upright, slanted and bent bars have the same thickness. Level bars have it too in set 1; in set 2 they are a little thinner, as in Microma JP, because a level bar looks thicker than an upright one of the same size.
 
@@ -29,7 +29,7 @@ There are two parts, a **bar** and a **dot**. A character is told apart by which
 1. A dot in a letter is at the top, the middle or the bottom, and lines up exactly with that edge or with the middle.
 2. Two dots in a character are always apart, at opposite edges: one at the top and one at the bottom, or one at each side.
 3. **A dot beside a bar has one distance, the same in every style of a set,** from Thin to Black: 160 in set 1 and 221 in set 2, measured from the edge of the dot to the bar. It never gets smaller when the font gets bolder; the letter gets wider instead. It holds for B E F H J K L M T W. **Never move a dot to make a letter wider or narrower.**
-   - **Where the height sets the room,** the gap does get smaller with thicker bars: between two level bars (Q, S and the numbers) and inside `<` and `>` (G, R). Letters are 700 high in every style, so thicker bars and dots leave less between them. There it is 350 minus the level bar's thickness minus half the dot's width.
+   - **Where the height sets the room,** the gap does get smaller with thicker bars: between two level bars (S and the numbers) and inside `<` and `>` (G, R). Letters are 700 high in every style, so thicker bars and dots leave less between them. There it is 350 minus the level bar's thickness minus half the dot's width.
    - **No gap is ever under 75.** That is the smallest gap between the bars of B and E in Asanova Bold. In the boldest styles the level bars and the dots stop growing so that it holds.
 4. **A dot beside a diagonal sits at the very edge of the letter's box,** touching its outer side. The box is the rectangle around the letter's bars. This holds for every letter with a diagonal and a dot: G K N R V X Y Z.
    - In N, V, X, Y and Z the dot is in a corner of the box, at the top or the bottom, never in the middle.
@@ -76,7 +76,7 @@ Letter height is 700 units in every style. There are two sets of nine styles. Se
 | Level bars, thickness | 44 | 64 | 88 | 120 | 134 | 149 | 178 | 178 | 178 |
 | Dot, across | 74 | 92 | 112 | 140 | 152 | 165 | 190 | 194 | 194 |
 | Dot beside a bar | 160 | 160 | 160 | 160 | 160 | 160 | 160 | 160 | 160 |
-| Gap between the rows of a number, and in Q and S | 269 | 240 | 206 | 160 | 140 | 118 | 77 | 75 | 75 |
+| Gap between the rows of a number, and in S | 269 | 240 | 206 | 160 | 140 | 118 | 77 | 75 | 75 |
 | Width of the O, and every level bar | 604 | 624 | 648 | 680 | 694 | 709 | 738 | 760 | 780 |
 
 The real O of Asanova is 710 wide at line 150 and 755 at line 195: one unit wider for each unit of thickness. All nine styles lie on that line.
@@ -87,7 +87,7 @@ The real O of Asanova is 710 wide at line 150 and 755 at line 195: one unit wide
 | Level bars, thickness | 29 | 40 | 55 | 73 | 87 | 102 | 131 | 154 | 167 |
 | Dot, across | 64 | 77 | 93 | 112 | 128 | 144 | 175 | 200 | 216 |
 | Dot beside a bar | 221 | 221 | 221 | 221 | 221 | 221 | 221 | 221 | 221 |
-| Gap between the rows of a number, and in Q and S | 289 | 271 | 249 | 221 | 199 | 176 | 131 | 96 | 75 |
+| Gap between the rows of a number, and in S | 289 | 271 | 249 | 221 | 199 | 176 | 131 | 96 | 75 |
 | Width of the O, and every level bar | 820 | 831 | 844 | 861 | 874 | 888 | 915 | 936 | 955 |
 
 Regular and Bold have the real upright and level lines and the real O of Microma JP. The other styles lie on the same line.
@@ -117,7 +117,7 @@ Regular and Bold have the real upright and level lines and the real O of Microma
 | N | as D | right, top |
 | O | level, top and bottom | none |
 | P | `>` | none |
-| Q | as O | two in the middle row, one at each side |
+| Q | as O, with a tick down and to the left from the right end of the top bar | none |
 | R | `>` | left side, middle |
 | S | as O | one in the centre |
 | T | upright | left, top |
@@ -144,11 +144,40 @@ Letters that go together:
 - N is D with a dot. V is U with a dot.
 - U is D upside down, V is N upside down and W is M upside down.
 - P is C mirrored and R is G mirrored.
-- S is O with one dot and Q is O with two.
+- S is O with a dot and Q is O with a tick.
 
 Lowercase types the same letters.
 
-## 8. Adding or changing a character
+## 8. Kana
+
+The 46 basic hiragana. There are no voiced kana, small kana, long mark or katakana yet.
+
+1. **Each row of kana, such as ka ki ku ke ko, has one shape of its own,** its root. No root is the shape of a letter.
+2. **The marks on the root give the vowel, and count up:** a has none, i a dot, u a stroke, e a stroke and a dot, o two strokes.
+3. **The marks have one order.** On a level root the first is above and the second underneath; on an upright root, left and then right; on a slanted root, upper left and then lower right. The first mark is never on the second side.
+4. At most three pen strokes in a kana, and two in a vowel. A dot is one stroke. A mark that runs on from the root adds none.
+5. Under a level root the o bar is as long as the root. Only in to is it shorter.
+6. A tick on a level root leans to the right. A bar beside a slanted root has the root's slant.
+7. All bars have the thickness of the style's level bar. Where that is thinner than the letters' bars, the slanted roots lean a little more, so that they are as wide as a slanted letter.
+8. A dot stands in the same place in every style. All kana dots in a style have one size: the letters' size, except in Nova Bold, Extra Bold and Black (185) and in Roma Extra Bold (197) and Black (190), where a smaller one keeps the smallest gap of 75.
+9. Every kana is centred on the middle height, like the numbers. The space beside it follows rule 6 of section 4, and bolder takes more space.
+10. A root is never redrawn to make a mark fit. A kana written badly must not turn into another one of its row.
+
+| Row | Root | Pen strokes, a i u e o |
+|---|---|---|
+| vowels | a level bar with its left end turned back over it | 1 2 1 2 2 |
+| k | a slash with a level foot to the right | 1 2 2 3 3 |
+| s | an upright with a foot that rises to the right | 1 2 1 2 2 |
+| t | a level bar that curves up at the left | 1 2 2 3 3 |
+| n | a slash with a ring at the foot | 1 2 2 3 3 |
+| h | an upright with a ring at the left of its foot | 1 2 1 2 1 |
+| m | a level bar with a ring on its right end | 1 2 2 3 3 |
+| y | a level bar with its right end curved down and back | ya 1, yu 2, yo 2 |
+| r | an upright that curves to the left at the foot | 1 2 2 3 3 |
+| w | a slash with a level bar at the top | wa 1, wo 3 |
+| ん | a slash with a shorter one at its lower right | 2 |
+
+## 9. Adding or changing a character
 
 1. The designer decides every shape. Suggest a change and show it as a picture; do not change a letter on your own.
 2. Go through sections 1 to 5, rule by rule, before showing a drawing.
@@ -161,6 +190,7 @@ Pairs to watch, because they are the closest:
 - T and Y: only the lean of the bar.
 - D and N, U and V: only one dot.
 - B and G, L and V: easy to mix up when written badly, most of all in a narrow style with thin bars.
+- mo and o, ka and sa, na and ha: the closest kana, most of all at small sizes.
 
 Shapes that are already taken, so future signs cannot use them:
 
@@ -169,7 +199,7 @@ Shapes that are already taken, so future signs cannot use them:
 - One dot at the middle height is 0, so the full stop must not look like it.
 - Two dots, one above the other, are I, so the colon needs another shape.
 
-## 9. Working on the files
+## 10. Working on the files
 
 - The drawings are in `moji-editor/centre-lines.json`. A character changed and confirmed in Moji Editor is in `moji-editor/glyphs/` and wins over that file.
 - `pnpm build` uses confirmed drawings only. `python sources/build.py --drafts` uses the others too.

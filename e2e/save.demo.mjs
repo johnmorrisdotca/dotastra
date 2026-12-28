@@ -59,6 +59,14 @@ test("a line is saved as SVG, PNG and PDF in its own family and weight, and agai
   expect(requests.filter((url) => url.endsWith("builder-data.js"))).toHaveLength(1);
 });
 
+test("kana are saved as drawings", async ({ page }) => {
+  await open(page);
+  await page.getByTestId("type-nova").fill("さくら");
+  const svg = (await saved(page, buttonOf(page, "nova", "svg"))).bytes.toString("utf8");
+  expect(svg.match(/<path /g)).toHaveLength(3);
+  expect(svg).not.toContain("<text");
+});
+
 test("the saved words are as wide as the browser sets them", async ({ page }) => {
   await open(page);
   await page.getByTestId("type-nova").fill("PP CC DOTASTRA");

@@ -5,7 +5,7 @@ order: 1
 description: Put Dotastra on a web page in a few minutes, in both families.
 ---
 
-Dotastra is an alphabet made only of bars and round dots. It comes as two font families, **Dotastra Nova** and the wider **Dotastra Roma**, each in nine weights from Thin 100 to Black 900. It has A to Z, 0 to 9 and the space, and no punctuation or kana yet. It is open source and free for commercial work ([licence](licence.md)).
+Dotastra is an alphabet made only of bars and round dots. It comes as two font families, **Dotastra Nova** and the wider **Dotastra Roma**, each in nine weights from Thin 100 to Black 900. It has A to Z, 0 to 9, the 46 basic hiragana and the space. There is no punctuation, no voiced or small kana such as が or っ, and no katakana yet. It is open source and free for commercial work ([licence](licence.md)).
 
 ## A page with a title
 

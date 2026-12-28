@@ -7,7 +7,7 @@ description: What Dotastra does not do, common problems and where to ask.
 
 ## Limits
 
-- **A to Z, 0 to 9 and the space only.** There is no punctuation, no accented letters and no kana yet.
+- **A to Z, 0 to 9, the 46 basic hiragana and the space only.** There is no punctuation, no accented letters, no voiced or small kana such as が or っ, and no katakana yet.
 - **One case.** Lowercase types the same signs. The text itself stays as typed.
 - **No italic and no variable font.** Each weight is a file of its own.
 - **Not a secret code.** Anyone can look the letters up, so do not use it to protect anything.
@@ -22,7 +22,7 @@ description: What Dotastra does not do, common problems and where to ask.
 
 ## One character is an ordinary letter or sign
 
-It is not in Dotastra, so another font drew it. Full stops, commas and hyphens are the usual ones.
+It is not in Dotastra, so another font drew it. Full stops, commas, hyphens and voiced kana such as が are the usual ones.
 
 ## Two words read the same
 

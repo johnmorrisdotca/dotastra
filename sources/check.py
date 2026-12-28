@@ -6,6 +6,7 @@ from io import BytesIO
 
 import pathops
 import uharfbuzz as hb
+from fontTools.pens.boundsPen import BoundsPen
 from fontTools.ttLib import TTFont
 
 from build import shape
@@ -13,7 +14,8 @@ from styles import FAMILIES, ROOT, STYLES, file_name, font_version
 
 LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 FIGURES = "0123456789"
-COVERAGE = {0x20, 0xA0, *map(ord, LETTERS + LETTERS.lower() + FIGURES)}
+KANA = "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん"
+COVERAGE = {0x20, 0xA0, *map(ord, LETTERS + LETTERS.lower() + FIGURES + KANA)}
 DOT_TO_BAR = {"Nova": 160, "Roma": 221}
 SMALLEST_GAP = 75
 
@@ -37,7 +39,9 @@ def check_font(path, short, name, weight):
     for glyph in font.getGlyphOrder():
         shown = font["glyf"][glyph]
         if shown.numberOfContours:
-            assert -10 <= shown.yMin and shown.yMax <= 710, (path, glyph)
+            ink = BoundsPen(font.getGlyphSet())
+            font.getGlyphSet()[glyph].draw(ink)
+            assert -10 <= ink.bounds[1] and ink.bounds[3] <= 710, (path, glyph)
             assert shown.xMin == font["hmtx"][glyph][1], (path, glyph)
     font.flavor = None
     bits = BytesIO()
@@ -56,7 +60,7 @@ def check_font(path, short, name, weight):
     for new, twin in {"D": "B", "N": "F", "X": "Z"}.items():
         assert set_line(new) != set_line(twin), new
         assert set_line(new, ss01=True)[0][1] == set_line(twin)[0][1], new
-    return {c: font["hmtx"][cmap[ord(c)]][0] for c in LETTERS + FIGURES}, [set_line(t) for t in (LETTERS, FIGURES, "PP CC AV TO")]
+    return {c: font["hmtx"][cmap[ord(c)]][0] for c in LETTERS + FIGURES + KANA}, [set_line(t) for t in (LETTERS, FIGURES, KANA, "PP CC AV TO")]
 
 
 def reach(bar, x, y):
@@ -87,9 +91,10 @@ def check_drawing(key, short, source):
         strokes = source["glyphs"][f"uni{ord(c):04X}"]["strokes"]
         bars = [shape([one]) for one in strokes if one["width"]]
         dots = [shape([one]).bounds for one in strokes if not one["width"]]
-        lines = len(bars) * (2 if c in "ACDGKNPRUV" else 1)
+        joined = int(c == "Q")  # the tick is the end of the top bar
+        lines = (len(bars) - joined) * (2 if c in "ACDGKNPRUV" else 1)
         assert lines <= 2 and len(dots) <= 3, (key, c)
-        assert len(list(shape(strokes).contours)) == len(strokes), (key, c, "parts touch")
+        assert len(list(shape(strokes).contours)) == len(strokes) - joined, (key, c, "parts touch")
         sizes |= {round(right - left) for left, _, right, _ in dots}
         gaps = []
         for left, top, right, bottom in dots:
@@ -102,6 +107,19 @@ def check_drawing(key, short, source):
         if c in "BEFHJLMTW":
             assert abs(nearest - DOT_TO_BAR[short]) < 2, (key, c, nearest)
     assert max(sizes) - min(sizes) <= 1, (key, "dots of more than one size", sizes)
+    kana_sizes = set()
+    for c in KANA:
+        strokes = source["glyphs"][f"uni{ord(c):04X}"]["strokes"]
+        _, top, _, bottom = shape(strokes).bounds
+        assert abs(top + bottom - 700) < 1, (key, c, "not centred on the middle height")
+        bars = [shape([one]) for one in strokes if one["width"]]
+        dots = [shape([one]).bounds for one in strokes if not one["width"]]
+        assert len(dots) <= 1, (key, c, "more than one dot")
+        for left, top, right, bottom in dots:
+            kana_sizes.add(round(right - left))
+            nearest = min(reach(bar, (left + right) / 2, (top + bottom) / 2) for bar in bars) - (right - left) / 2
+            assert nearest > SMALLEST_GAP - 1.5, (key, c, nearest)
+    assert max(kana_sizes) - min(kana_sizes) <= 1 and max(kana_sizes) <= max(sizes), (key, "kana dots", kana_sizes)
 
 
 if __name__ == "__main__":

@@ -32,6 +32,14 @@
 .chars-list { display: grid; gap: 12px; min-width: 0; }
 .chars .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 6px; }
 .chars .grid button { display: grid; gap: 8px; justify-items: center; padding: 14px 4px 6px; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); color: var(--ink); overflow: hidden; }
+.chars .grid button[hidden] { display: none; }
+.chars-list > [data-choice="set"] { justify-self: start; }
+.chars .grid[data-set="kana"] { grid-template-columns: repeat(11, minmax(0, 1fr)); }
+.chars .grid[data-set="kana"] button { grid-area: var(--vowel) / var(--line); padding-inline: 0; }
+@media (max-width: 899px) {
+  .chars .grid[data-set="kana"] { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .chars .grid[data-set="kana"] button { grid-area: var(--line) / var(--vowel); }
+}
 .chars .sign { font-size: 34px; line-height: 1; font-weight: var(--weight); }
 .chars .plain { font-size: .85rem; line-height: 1.2; color: var(--muted); }
 .chars .grid button[aria-pressed="true"] { border-color: var(--on); box-shadow: inset 0 0 0 2px var(--on); }

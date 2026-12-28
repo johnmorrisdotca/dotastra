@@ -1,10 +1,11 @@
 import "@johnmorrisdotca/kazoku-ui/embed-panel/define";
 import { embedCode, embedQuery, FAMILIES, START } from "./embed-code.mjs";
-import { CREDITS, SAMPLES, WEIGHTS, WORDS } from "./words.mjs";
+import { CREDITS, KANA, SAMPLES, WEIGHTS, WORDS } from "./words.mjs";
 
 const version = __VERSION__;
 const byId = (id) => document.getElementById(id);
-const CHARACTERS = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"];
+const SETS = { letters: [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"], kana: Object.keys(KANA) };
+const CHARACTERS = Object.values(SETS).flat();
 const known = new Set([...CHARACTERS, ..."abcdefghijklmnopqrstuvwxyz"]);
 
 const element = (tag, properties = {}) => Object.assign(document.createElement(tag), properties);
@@ -190,13 +191,22 @@ let charsWeight = "400";
 const cells = CHARACTERS.map((character) => {
   const button = element("button", { type: "button" });
   button.dataset.character = character;
-  button.append(element("span", { className: "sign", textContent: character, ariaHidden: "true" }), element("span", { className: "plain", textContent: character }));
+  button.append(element("span", { className: "sign", textContent: character, ariaHidden: "true" }), element("span", { className: "plain", textContent: KANA[character] ? `${character} ${KANA[character]}` : character }));
   return button;
 });
 grid.append(...cells);
+// The kana stand as in a kana chart: a line for each first sound, and the five vowels in order along it.
+let line = 0;
+SETS.kana.forEach((character, i) => {
+  const vowel = character === "ん" ? 0 : "aiueo".indexOf(KANA[character].at(-1));
+  if (vowel === 0) line += 1;
+  const cell = cells[SETS.letters.length + i];
+  cell.style.setProperty("--line", line);
+  cell.style.setProperty("--vowel", vowel + 1);
+});
 function choose(character) {
   chosen = character;
-  byId("chosen-char").textContent = character;
+  byId("chosen-char").textContent = KANA[character] ? `${character} ${KANA[character]}` : character;
   for (const family of Object.keys(FAMILIES)) byId(`chosen-${family}`).textContent = character;
   for (const cell of cells) {
     const own = cell.dataset.character === character;
@@ -215,10 +225,26 @@ grid.addEventListener("keydown", (event) => {
   const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -across, ArrowDown: across }[event.key];
   if (step === undefined) return;
   event.preventDefault();
-  const next = cells[Math.min(cells.length - 1, Math.max(0, CHARACTERS.indexOf(chosen) + step))];
+  const shown = cells.filter((cell) => !cell.hidden);
+  const from = shown.find((cell) => cell.dataset.character === chosen);
+  let next = shown[Math.min(shown.length - 1, Math.max(0, shown.indexOf(from) + step))];
+  if (grid.dataset.set === "kana") {
+    // The chart has gaps, so the next one is the nearest on the same line in that direction.
+    const [along, still] = Math.abs(step) === 1 ? ["offsetLeft", "offsetTop"] : ["offsetTop", "offsetLeft"];
+    const ahead = shown.filter((cell) => cell[still] === from[still] && (cell[along] - from[along]) * step > 0);
+    next = ahead.sort((a, b) => (a[along] - b[along]) * step)[0] ?? from;
+  }
   choose(next.dataset.character);
   next.focus();
 });
+
+function showSet(set) {
+  grid.dataset.set = set;
+  for (const cell of cells) cell.hidden = !SETS[set].includes(cell.dataset.character);
+  for (const rule of document.querySelectorAll("[data-rule]")) rule.hidden = rule.dataset.rule !== set;
+  choose(SETS[set][0]);
+}
+choice("set", showSet);
 
 // One style's files.
 const file = { family: "nova", weight: "400" };
@@ -357,4 +383,4 @@ reset();
 translate(language.lang);
 drawCharacters();
 drawFile();
-choose(chosen);
+showSet("letters");
