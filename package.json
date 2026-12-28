@@ -1,7 +1,7 @@
 {
   "name": "@johnmorrisdotca/dotastra",
   "version": "0.3.0",
-  "description": "Dotastra ドタストラ — alphabet of bars and round dots, as two font families in nine weights each: A to Z, 0 to 9 and 46 kana. Open source (OFL), WOFF2 and TTF, for the web and the desktop.",
+  "description": "Dotastra ドタストラ — space-age sci-fi alphabet of bars and round dots, as two font families in nine weights each: A to Z, 0 to 9 and 46 kana. Open source (OFL), WOFF2 and TTF, for the web and the desktop.",
   "license": "OFL-1.1",
   "author": "John Morris <john@johnmorris.ca>",
   "repository": {
@@ -127,7 +127,7 @@
     "@angular/core": "^22.3.3",
     "@angular/platform-browser": "^22.3.3",
     "@axe-core/playwright": "4.14.1",
-    "@johnmorrisdotca/kazoku-ui": "^1.22.0",
+    "@johnmorrisdotca/kazoku-ui": "^2.0.0",
     "@playwright/test": "1.64.0",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@vitejs/plugin-vue": "^6.1.1",

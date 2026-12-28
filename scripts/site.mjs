@@ -2,9 +2,10 @@
 // and the builder from builder.html, so the offline builder and the one on the site are the same page.
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import process from "node:process";
 import { build } from "esbuild";
 import { buildFamilyParts } from "@johnmorrisdotca/kazoku-ui/family-style";
-import { FAMILY_SCRIPT, familyFooter, familyHead, familyHeader, familyUnreviewed } from "@johnmorrisdotca/kazoku-ui/family-template";
+import { FAMILY_SCRIPT, familyFooter, familyHead, familyHeader, familyUnreviewed, withFamilyTabs } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { pageCreditsHtml, pageHeaderHtml } from "@johnmorrisdotca/kazoku-ui/page-frame";
 
 import { ASANOVA, CREDITS, EDITOR, MICROMA, PAGES, REPO, SAMPLE, SITE, WEIGHTS, WORDS } from "../demo/words.mjs";
@@ -47,15 +48,17 @@ function page(name, source) {
   const texts = PAGES[name];
   const head = familyHead({ id, title: `${texts.en.name}: ${texts.en.what}`, description: texts.en.description });
   const social = `<meta property="og:image" content="${SITE}thumbnail.png" />`;
+  const cards = process.env.FAMILY_CARDS;
+  const whole = source.includes("<!--family:tabs-->") ? withFamilyTabs(source, { id, docs: "docs/", cards }) : source;
   return withHeadings(withWords(
-    source
+    whole
       .replace("{{STYLES}}", () => styles)
       .replace("<!--family:head-->", () => `${head}\n    ${social}`)
       .replace("<!--family:header-->", () => familyHeader({ id, links: LINKS, current: name }))
       .replace("<!--frame:header-->", () => pageHeaderHtml(texts, { meta: true }))
       .replace("<!--frame:credits-->", () => pageCreditsHtml(CREDITS, { href: "OFL.txt" }))
       .replace("<!--family:unreviewed-->", () => familyUnreviewed({ id }))
-      .replace("<!--family:footer-->", () => familyFooter({ id }))
+      .replace("<!--family:footer-->", () => familyFooter({ id, credits: CREDITS.en, creditsJa: CREDITS.ja, creditsHref: `${REPO}/blob/main/OFL.txt`, cards }))
       .replace("<!--family:script-->", () => `<script>${FAMILY_SCRIPT}</script>`),
   )).replace(/\{\{(\w+)\}\}/g, (_, key) => values[key]);
 }

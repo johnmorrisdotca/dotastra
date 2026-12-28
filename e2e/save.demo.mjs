@@ -87,7 +87,7 @@ test("the saved words are as wide as the browser sets them", async ({ page }) =>
 test("dark paper and no paper reach the file, in Japanese, and nothing moves", async ({ page }) => {
   await open(page, "ja");
   await page.getByTestId("type-nova").fill(WORDS);
-  const places = () => page.evaluate(() => ["#type-nova", "#type-roma", "#characters"].map((one) => { const box = document.querySelector(one).getBoundingClientRect(); return [box.x, box.y + scrollY, box.width, box.height].map(Math.round).join(" "); }));
+  const places = () => page.evaluate(() => ["#type-nova", "#type-roma", ".fam-foot"].map((one) => { const box = document.querySelector(one).getBoundingClientRect(); return [box.x, box.y + scrollY, box.width, box.height].map(Math.round).join(" "); }));
   const before = await places();
   const paper = (name) => page.locator("[data-choice=paper]").getByRole("button", { name, exact: true }).click();
   await paper("暗い");

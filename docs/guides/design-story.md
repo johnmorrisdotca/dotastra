@@ -7,7 +7,7 @@ description: Where the alphabet came from, and the ideas it is drawn by.
 
 ## The idea
 
-John Morris made up this alphabet in high school, with a pen, out of thick bars and round dots. In 2026 it became a font. Most of the letters changed on the way, so that no two of them look alike.
+This alphabet was imagined in childhood, with a pen, out of thick bars and round dots, and it was inspired by V, Star Wars and Star Trek. In 2026, after Asanova and Microma JP were finished, it became a font. Most of the letters changed on the way, so that no two of them look alike.
 
 ![Dotastra Nova and Dotastra Roma in all nine weights](../images/styles.png)
 

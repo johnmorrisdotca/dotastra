@@ -7,7 +7,7 @@ export const MICROMA = "https://johnmorrisdotca.github.io/michroma-jp/";
 
 export const WORDS = {
   en: {
-    pitch: "An alphabet made only of bars and round dots, in two font families of nine weights.",
+    pitch: "A sci-fi font imagined in childhood, inspired by V, Star Wars and Star Trek, and brought to life after Asanova and Microma JP. Most characters take two to four strokes, and the numbers and kana follow patterns you can memorize.",
     name: "The name joins dot with astra, Latin for stars.",
     nameLink: "The name",
     foot: "Dotastra is free and open source.",
@@ -70,7 +70,7 @@ export const WORDS = {
     licenceFile: "Licence (OFL.txt)",
     release: "Latest release on GitHub",
     about: "About Dotastra",
-    aboutStory: "John Morris made up this alphabet in high school and drew it as a font in 2026. It has two parts, a bar and a round dot. You tell the letters apart by which bars they have and where their dots sit.",
+    aboutStory: "This alphabet was imagined in childhood, inspired by V, Star Wars and Star Trek. It came to life as a font in 2026, after Asanova and Microma JP were finished. It has two parts, a bar and a round dot, and most characters take two to four strokes. You tell them apart by which bars they have and where their dots sit.",
     aboutFamilies: "Dotastra Nova takes its bar thickness and letter widths from Asanova. Dotastra Roma takes them from Microma JP and is wider. Only those measurements were taken; every shape is original.",
     aboutOpen: "Dotastra is open source under the SIL Open Font License 1.1. It is free for personal and commercial work, and you may change it and share it under the same licence. The centre lines, the design rules and the build are in the repository.",
     aboutLimits: "It has A to Z, 0 to 9, the 46 basic hiragana and the space. There is no punctuation, no voiced or small kana such as が or っ, and no katakana yet.",
@@ -96,7 +96,7 @@ export const WORDS = {
     embedNote: "The iframe needs no script of your own. Its address holds the words, family, weight, size and colours.",
   },
   ja: {
-    pitch: "棒と丸い点だけで描いたアルファベットです。2つの書体に、それぞれ9つの太さがあります。",
+    pitch: "『V』『スター・ウォーズ』『スター・トレック』に影響を受けて子どものころに考え、Asanova と Microma JP を作ったあとで形にした、SF風のフォントです。ほとんどの文字は2〜4画で、数字やかなには覚えやすい決まりがあります。",
     name: "英語の dot（点）と、ラテン語で星を意味する astra を組み合わせた名前です。",
     nameLink: "名前の由来",
     foot: "Dotastra は無料のオープンソースです。",
@@ -159,7 +159,7 @@ export const WORDS = {
     licenceFile: "ライセンス（OFL.txt）",
     release: "GitHub の最新リリース",
     about: "Dotastra について",
-    aboutStory: "John Morris が高校生のときに考えたアルファベットを、2026年にフォントにしました。使う部品は、棒と丸い点の2つだけです。棒の種類と点の位置で、文字を見分けます。",
+    aboutStory: "『V』『スター・ウォーズ』『スター・トレック』に影響を受けて、子どものころに考えた文字です。Asanova と Microma JP を仕上げたあと、2026年にフォントになりました。使う部品は、棒と丸い点の2つだけで、ほとんどの文字は2〜4画です。どの棒があるかと、点の位置で、文字を見分けます。",
     aboutFamilies: "Dotastra Nova は、棒の太さと文字の幅を Asanova に合わせています。Dotastra Roma は Microma JP に合わせていて、横に広い書体です。参考にしたのは太さと幅の数値だけで、文字の形はすべて独自のものです。",
     aboutOpen: "Dotastra は、SIL Open Font License 1.1 で公開しているオープンソースの書体です。個人の利用でも仕事でも、無料で使えます。同じライセンスのもとで、変更して配ることもできます。文字の中心線、デザインのルール、ビルドの仕組みは、リポジトリにあります。",
     aboutLimits: "入っているのは、A から Z、0 から 9、ひらがなの基本の46文字、空白です。句読点などの記号、「が」や「ぱ」のように点や丸が付く文字、「っ」のような小さい文字、カタカナは、まだありません。",
@@ -189,8 +189,8 @@ export const WORDS = {
 /** The line under each page's header, and the page's title and description. */
 export const PAGES = {
   index: {
-    en: { name: "Dotastra", what: "An alphabet of bars and dots", description: "Dotastra is a free, open-source alphabet made only of bars and round dots, in two font families of nine weights each. Try it, learn to read it and download it." },
-    ja: { name: "Dotastra", what: "棒と点のアルファベット", description: "Dotastra は、棒と丸い点だけで描いた、無料のオープンソースのアルファベットです。2つの書体に、それぞれ9つの太さがあります。試し打ちをして、読み方を覚え、ダウンロードできます。" },
+    en: { name: "Dotastra", what: "A space-age alphabet of bars and dots", description: "Dotastra is a free, open-source sci-fi font made only of bars and round dots, in two families of nine weights each. Try it, learn to read it and download it." },
+    ja: { name: "Dotastra", what: "棒と点でできた、宇宙時代の文字", description: "Dotastra は、棒と丸い点だけで描いた、無料でオープンソースのSF風フォントです。2つの書体に、それぞれ9つの太さがあります。試し打ちをして、読み方を覚え、ダウンロードできます。" },
   },
   builder: {
     en: { name: "Dotastra", what: "Builder", description: "Set words in Dotastra, adjust the spacing and colours, and save them as SVG, PNG or PDF." },
